@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Vinayak Signcraft">
+  <rect x="30" y="40" width="140" height="96" rx="10" fill="#33587a"/>
+  <rect x="38" y="48" width="124" height="80" rx="6" fill="none" stroke="#fff" stroke-opacity=".35"/>
+  <text x="100" y="104" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-size="40" fill="#fff">VS</text>
+  <rect x="94" y="136" width="12" height="26" fill="#33587a"/>
+  <rect x="60" y="160" width="80" height="8" rx="4" fill="#d9451e"/>
+  <circle cx="160" cy="44" r="10" fill="#c98a1e"/>
+</svg>

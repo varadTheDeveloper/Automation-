@@ -1,0 +1,79 @@
+{
+  "slug": "kashi-gold-house",
+  "name": "Kashi Gold House",
+  "tagline": "Gold · Silver · Diamond",
+  "logo": "/logos/kashi-gold-house.svg",
+  "theme": "ivory",
+  "reviewUrl": "",
+  "googlePlaceId": "",
+  "poweredBy": {
+    "label": "Your Agency",
+    "url": ""
+  },
+  "contact": {
+    "phone": "+910000000000",
+    "whatsapp": "910000000000",
+    "email": "",
+    "website": "",
+    "instagram": "",
+    "facebook": "",
+    "mapsUrl": "",
+    "address": "Demo address, Varanasi, Uttar Pradesh"
+  },
+  "categories": [
+    {
+      "id": "gold",
+      "label": "Gold",
+      "good": [
+        "Hallmarked purity",
+        "Fair making charge",
+        "Wide bridal range",
+        "Clear bill with weight"
+      ],
+      "bad": [
+        "Making charge felt high",
+        "Limited designs"
+      ]
+    },
+    {
+      "id": "silver",
+      "label": "Silver",
+      "good": [
+        "Solid silver utensils",
+        "Good gifting options",
+        "Reasonable rates"
+      ],
+      "bad": [
+        "Few lightweight options"
+      ]
+    },
+    {
+      "id": "diamond",
+      "label": "Diamond",
+      "good": [
+        "Certified diamonds",
+        "Explained the 4Cs",
+        "Elegant settings"
+      ],
+      "bad": [
+        "Certificate wasn't explained",
+        "Small range"
+      ]
+    }
+  ],
+  "general": {
+    "good": [
+      "Patient staff",
+      "No pressure to buy",
+      "Transparent pricing",
+      "Clean and comfortable showroom",
+      "Quick service"
+    ],
+    "bad": [
+      "Long wait",
+      "Staff seemed busy",
+      "Pricing wasn't clear",
+      "Parking was difficult"
+    ]
+  }
+}

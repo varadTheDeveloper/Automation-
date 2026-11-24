@@ -1,0 +1,85 @@
+{
+  "slug": "vinayak-signcraft",
+  "name": "Vinayak Signcraft",
+  "tagline": "Signage · CNC · Acrylic · Engraving",
+  "logo": "/logos/vinayak-signcraft.svg",
+  "theme": "steel",
+  "reviewUrl": "",
+  "googlePlaceId": "",
+  "poweredBy": {
+    "label": "Your Agency",
+    "url": ""
+  },
+  "contact": {
+    "phone": "+910000000000",
+    "whatsapp": "910000000000",
+    "email": "",
+    "website": "",
+    "instagram": "",
+    "facebook": "",
+    "mapsUrl": "",
+    "address": "Demo address, Varanasi"
+  },
+  "categories": [
+    {
+      "id": "signage",
+      "label": "LED & signage",
+      "good": [
+        "Bright and sharp LED board",
+        "Holds up in rain",
+        "Installed neatly"
+      ],
+      "bad": [
+        "Installation got delayed"
+      ]
+    },
+    {
+      "id": "cnc",
+      "label": "CNC & MDF cutting",
+      "good": [
+        "Precise cuts",
+        "Measurements double-checked",
+        "Smooth finish"
+      ],
+      "bad": [
+        "Edges needed touch-up"
+      ]
+    },
+    {
+      "id": "acrylic",
+      "label": "Acrylic & badges",
+      "good": [
+        "Crisp acrylic work",
+        "Good badge finish"
+      ],
+      "bad": [
+        "Colour slightly off"
+      ]
+    },
+    {
+      "id": "engraving",
+      "label": "Engraving & gifts",
+      "good": [
+        "Clean engraving",
+        "Nice keychain designs",
+        "Good gift packaging"
+      ],
+      "bad": [
+        "Took longer than promised"
+      ]
+    }
+  ],
+  "general": {
+    "good": [
+      "Useful design suggestions",
+      "Delivered on time",
+      "Fair quote",
+      "Kept me updated"
+    ],
+    "bad": [
+      "Delivery was late",
+      "Hard to reach on phone",
+      "Quote changed later"
+    ]
+  }
+}
