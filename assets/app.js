@@ -280,7 +280,9 @@
     if (c.facebook) add("facebook", c.facebook, "icFacebook");
     if (c.website) add("website", c.website, "icWebsite");
     if (c.email) add("email", "mailto:" + c.email, "icEmail");
-    icons.style.setProperty("--n", Math.min(icons.children.length, 5)); // one row of up to 5
+    // One row for up to 5 buttons; beyond that, two even rows (6 -> 3+3, 8 -> 4+4).
+    var n = icons.children.length;
+    icons.style.setProperty("--n", n <= 5 ? n : Math.ceil(n / 2));
     $("addr").textContent = c.address || "";
 
     // Embedded map (keyless Google Maps embed) with an "Open in Maps" link.
