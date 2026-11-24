@@ -1,0 +1,101 @@
+{
+  "slug": "kisna-jalna",
+  "name": "KISNA Diamond & Gold Jewellery",
+  "tagline": "Jalna · Diamond · Gold",
+  "logo": "",
+  "theme": "ivory",
+  "_reviewLinkNote": "Place ID converted from the Google listing id 0x3bda596666aaebc5:0x8595eaba852b6238 (npm run placeid). Review link: https://search.google.com/local/writereview?placeid=ChIJxeuqZmZZ2jsROGIrhbrqlYU",
+  "reviewUrl": "",
+  "googlePlaceId": "ChIJxeuqZmZZ2jsROGIrhbrqlYU",
+  "poweredBy": {
+    "label": "",
+    "url": ""
+  },
+  "contact": {
+    "phone": "+918208796613",
+    "whatsapp": "918208796613",
+    "email": "",
+    "website": "https://www.kisna.com/",
+    "instagram": "https://www.instagram.com/kisnadiamondjewellery/",
+    "facebook": "",
+    "mapsUrl": "https://maps.google.com/?cid=9625857865393332792",
+    "address": "Jalna, Maharashtra"
+  },
+  "categories": [
+    {
+      "id": "diamond",
+      "label": "Diamond jewellery",
+      "good": [
+        "Certified diamonds",
+        "Beautiful designs",
+        "Good sparkle and finish",
+        "Explained the certificate"
+      ],
+      "bad": [
+        "Small range in my budget",
+        "Certificate wasn't explained"
+      ]
+    },
+    {
+      "id": "gold",
+      "label": "Gold jewellery",
+      "good": [
+        "Hallmarked gold",
+        "Light daily-wear designs",
+        "Fair making charges",
+        "Clear bill with weight"
+      ],
+      "bad": [
+        "Making charges felt high",
+        "Limited designs"
+      ]
+    },
+    {
+      "id": "bridal",
+      "label": "Bridal & gifts",
+      "good": [
+        "Lovely bridal collection",
+        "Good gifting options",
+        "Helped us choose"
+      ],
+      "bad": [
+        "Few bridal options"
+      ]
+    }
+  ],
+  "general": {
+    "good": [
+      "Patient staff",
+      "No pressure to buy",
+      "Transparent pricing",
+      "Clean and comfortable showroom",
+      "Quick billing"
+    ],
+    "bad": [
+      "Long wait",
+      "Staff seemed busy",
+      "Pricing wasn't clear"
+    ]
+  },
+  "map": {
+    "query": "KISNA Diamond & Gold Jewellery, Jalna, Maharashtra",
+    "zoom": 15
+  },
+  "sections": [
+    {
+      "eyebrow": "About us",
+      "title": "Diamond & gold jewellery in Jalna",
+      "paragraphs": [
+        "KISNA Diamond & Gold Jewellery in Jalna has diamond and gold jewellery for everyday wear, weddings and gifting.",
+        "Visit the showroom to see the collection, or message us on WhatsApp to ask about a design before you come."
+      ]
+    },
+    {
+      "eyebrow": "Your review",
+      "title": "Help the next customer decide",
+      "paragraphs": [
+        "If you've visited us recently, a short honest review on Google helps other customers in Jalna know what to expect. Thank you!"
+      ]
+    }
+  ]
+}
