@@ -2,11 +2,14 @@
   "slug": "rangrez-textiles",
   "name": "Rangrez Textiles",
   "tagline": "Sarees · Fabrics · Suits · Dupattas",
-  "logo": "/logos/rangrez-textiles.svg",
+  "logo": "logos/rangrez-textiles.svg",
   "theme": "noir",
   "reviewUrl": "",
   "googlePlaceId": "",
-  "poweredBy": { "label": "Your Agency", "url": "" },
+  "poweredBy": {
+    "label": "Your Agency",
+    "url": ""
+  },
   "contact": {
     "phone": "+910000000000",
     "whatsapp": "910000000000",
@@ -21,30 +24,62 @@
     {
       "id": "sarees",
       "label": "Sarees",
-      "good": ["Beautiful Banarasi sarees", "Genuine silk", "Lots of colour options"],
-      "bad": ["Few options in my budget"]
+      "good": [
+        "Beautiful Banarasi sarees",
+        "Genuine silk",
+        "Lots of colour options"
+      ],
+      "bad": [
+        "Few options in my budget"
+      ]
     },
     {
       "id": "fabrics",
       "label": "Fabrics",
-      "good": ["Good fabric quality", "Cut to the right length", "Crisp prints"],
-      "bad": ["Colour I wanted was out of stock"]
+      "good": [
+        "Good fabric quality",
+        "Cut to the right length",
+        "Crisp prints"
+      ],
+      "bad": [
+        "Colour I wanted was out of stock"
+      ]
     },
     {
       "id": "suits",
       "label": "Suits",
-      "good": ["Easy to find my size", "Good stitching", "Trendy designs"],
-      "bad": ["Limited sizes"]
+      "good": [
+        "Easy to find my size",
+        "Good stitching",
+        "Trendy designs"
+      ],
+      "bad": [
+        "Limited sizes"
+      ]
     },
     {
       "id": "dupattas",
       "label": "Dupattas",
-      "good": ["Matched my outfit perfectly", "Nice embroidery"],
-      "bad": ["Small collection"]
+      "good": [
+        "Matched my outfit perfectly",
+        "Nice embroidery"
+      ],
+      "bad": [
+        "Small collection"
+      ]
     }
   ],
   "general": {
-    "good": ["Helpful colour suggestions", "Patient staff", "Fair prices", "Showed many options"],
-    "bad": ["Crowded at peak time", "Had to wait for billing", "Prices weren't marked"]
+    "good": [
+      "Helpful colour suggestions",
+      "Patient staff",
+      "Fair prices",
+      "Showed many options"
+    ],
+    "bad": [
+      "Crowded at peak time",
+      "Had to wait for billing",
+      "Prices weren't marked"
+    ]
   }
 }

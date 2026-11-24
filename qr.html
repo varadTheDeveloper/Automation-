@@ -6,7 +6,7 @@
 <title>Review QR Standee</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="/assets/vendor/qrcode.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#241a08;--muted:#8a7250;--accent:#8a6111;--accent-2:#bf9324;--bg:#f6f0e2;--card:#fffdf7}
@@ -59,7 +59,7 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
   <div class="url" id="urlText"></div>
 </div>
 
-<script src="/config.js"></script>
+<script src="config.js"></script>
 <script>
 (function () {
   var slug = (new URLSearchParams(location.search).get("b") || window.DEFAULT_BUSINESS || "").toLowerCase();
@@ -77,7 +77,7 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
   document.getElementById("go").onclick = draw;
 
   if (!/^[a-z0-9-]{1,60}$/.test(slug)) { draw(); return; }
-  fetch("/businesses/" + slug + ".json").then(function (r) { return r.json(); }).then(function (b) {
+  fetch("businesses/" + slug + ".json").then(function (r) { return r.json(); }).then(function (b) {
     document.documentElement.setAttribute("data-theme", b.theme || "ivory");
     document.getElementById("name").textContent = b.name;
     document.getElementById("tag").textContent = b.tagline || "";

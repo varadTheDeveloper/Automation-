@@ -86,16 +86,17 @@
   var typingRaf = null;
 
   // ---------- boot ----------
-  var slug = (new URLSearchParams(location.search).get("b") || window.DEFAULT_BUSINESS || "").toLowerCase();
+  // Business comes from ?b=<slug>, else #<slug>, else config.js.
+  var slug = (new URLSearchParams(location.search).get("b") || location.hash.slice(1) || window.DEFAULT_BUSINESS || "").toLowerCase();
   if (!/^[a-z0-9-]{1,60}$/.test(slug)) return fatal(UI.en.notFound);
 
-  fetch("/businesses/" + slug + ".json")
+  fetch("businesses/" + slug + ".json")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(start)
     .catch(function () { fatal(UI.en.notFound); });
 
   // Ask the server once whether AI drafting is switched on (it shows the हिंदी option).
-  fetch("/api/draft").then(function (r) { return r.json(); })
+  fetch("api/draft").then(function (r) { return r.json(); })
     .then(function (d) { S.ai = !!d.ai; if (S.ai && $("langHi")) $("langHi").classList.remove("hidden"); })
     .catch(function () { S.ai = false; });
 
@@ -338,7 +339,7 @@
 
     var useAi = S.ai !== false;
     var req = useAi
-      ? fetch("/api/draft", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) })
+      ? fetch("api/draft", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) })
           .then(function (r) {
             if (r.status === 503) S.ai = false;
             if (!r.ok) throw new Error(r.status);
