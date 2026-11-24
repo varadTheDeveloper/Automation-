@@ -121,6 +121,7 @@
     $("bizTag").textContent = biz.tagline || "";
 
     reviewUrl = biz.reviewUrl || (biz.googlePlaceId ? "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(biz.googlePlaceId) : "");
+    $("post").href = reviewUrl || "#";
     if (!reviewUrl) {
       $("setup").classList.remove("hidden");
       $("setup").innerHTML = "<b>Setup needed:</b> add <code>googlePlaceId</code> or <code>reviewUrl</code> to <code>businesses/" + slug + ".json</code>. Until then, posting only copies the text.";
@@ -389,22 +390,19 @@
     $("postT").textContent = t("post"); $("post").classList.remove("ok"); $("hint").textContent = t("hint");
   }
 
-  function post() {
+  // The Post control is a real <a target="_blank"> link to Google, so no browser
+  // treats it as a pop-up. The click copies the text and lets the link open.
+  function post(e) {
     stopTyping();
     var box = $("draft");
-    if (box.readOnly) { box.readOnly = false; }
+    box.readOnly = false;
     var text = box.value.trim();
-    if (!text) return toast(t("empty"));
-
-    // Open Google inside the tap itself so mobile browsers don't block the new tab.
-    // ("noopener" in the features string would make window.open return null, so detach the opener by hand.)
-    var win = reviewUrl ? window.open(reviewUrl, "_blank") : null;
-    if (win) { try { win.opener = null; } catch (e) {} }
+    if (!text) { e.preventDefault(); return toast(t("empty")); }
+    if (!reviewUrl) e.preventDefault();
     copy(text).then(function () {
       $("postT").textContent = t("posted"); $("post").classList.add("ok");
       $("hint").textContent = reviewUrl ? t("hint") : t("hintNoLink");
       toast(t("posted"));
-      if (reviewUrl && !win) location.href = reviewUrl; // pop-up blocked: same tab
     }, function () {
       toast(t("copyFail")); box.focus(); box.select();
     });

@@ -76,6 +76,8 @@ npm run dev                                              # http://localhost:3000
 
 **Finding the Google Place ID:** search for the business in Google's *Place ID Finder* (developers.google.com/maps/documentation/places/web-service/place-id) and copy the `ChIJ...` value into `googlePlaceId`. Alternatively, put the "Ask for reviews" link from the owner's Google Business Profile into `reviewUrl`.
 
+**Only have a Google search or Maps link?** Those links often hide the listing id, a pair like `0x3bda596666aaebc5:0x8595eaba852b6238`. A review link can be built from it: `https://www.google.com/search?q=<shop+name>#lrd=<listing id>,3,,,` opens Google's write-a-review box. `businesses/kisna-jalna.json` uses this. Swap it for the owner's "Ask for reviews" link when you get it, because that one is the most reliable on phones.
+
 **Chips** are short phrases the customer can tap, under 40 characters and without commas. Write them so customers can say both good and bad things (`good` and `bad` lists). Category chips appear when that category is selected. `general` chips always appear.
 
 Optional colour overrides: `"colors": { "accent": "#...", "accent2": "#...", "bg": "#...", "bg2": "#...", "ink": "#..." }`.
