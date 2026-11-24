@@ -53,7 +53,7 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
   <div class="qr" id="qr"></div>
   <div class="steps">
     <div><b>1</b>Scan</div>
-    <div><b>2</b>Tap what you liked</div>
+    <div><b>2</b><span id="step2">Tap what you liked</span></div>
     <div><b>3</b>Post on Google</div>
   </div>
   <div class="url" id="urlText"></div>
@@ -73,6 +73,8 @@ h1{margin-top:3%;font-family:'Cormorant Garamond',serif;font-style:italic;font-w
     qr.make();
     document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
     document.getElementById("urlText").textContent = input.value.replace(/^https?:\/\//, "");
+    // A QR straight to Google skips the review page, so step 2 happens on Google.
+    document.getElementById("step2").textContent = /google\./.test(input.value) ? "Pick your stars & write" : "Tap what you liked";
   }
   document.getElementById("go").onclick = draw;
 
