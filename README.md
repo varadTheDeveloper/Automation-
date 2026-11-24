@@ -1,4 +1,6 @@
-# Review Card
+# Review Card: KISNA Diamond & Gold Jewellery, Jalna
+
+This repository is the review page for **KISNA Diamond & Gold Jewellery, Jalna** (`businesses/kisna-jalna.json`). It opens at the site's root address, and the printed standee is in `print/`.
 
 A QR-code review page for local shops. A customer scans the standee at the counter, taps a star rating, taps what they liked (or didn't), and gets a short draft written from **their own choices**. They edit it, tap **Copy & open Google**, and paste it into the Google review box.
 
@@ -6,10 +8,10 @@ A QR-code review page for local shops. A customer scans the standee at the count
 - Optional **AI drafting** with Claude when you set `ANTHROPIC_API_KEY`. The AI may only rephrase what the customer picked. Every chip is checked against the business config on the server.
 - **English, Hinglish, and Hindi.** Hindi (Devanagari) appears only when AI is on.
 - Three themes, matching the three reference styles: `ivory` (light gold), `noir` (dark gold), and `steel` (white, orange, and steel blue).
-- Footer with WhatsApp, call, Instagram, Facebook, website, and directions, a **Save contact** (vCard) button, and the address.
+- Labelled buttons for Save contact (vCard), WhatsApp, Call, Google page, Instagram, Facebook and Website, plus the address, an embedded map and optional story sections.
 - Ratings of 3 stars or less also show **Message the owner** on WhatsApp, next to the Google button rather than instead of it.
 - **Printable A5 QR standee** at `/qr.html`.
-- One deployment can serve many businesses (`/?b=<slug>`), or you can run one deployment per client.
+- Built for one shop per deployment. The code also supports several shops (`/?b=<slug>`) if you ever need it.
 
 ---
 
@@ -58,7 +60,7 @@ assets/composer.js      template drafts (no AI), also the fallback when AI fails
 assets/vendor/qrcode.js QR generator (MIT, Kazuhiko Arase), served locally
 api/draft.js            Vercel function: optional Claude drafting with input validation
 businesses/<slug>.json  one file per shop: name, theme, chips, contact, Google place ID
-logos/                  shop logos (SVG or PNG)
+logos/                  shop logo goes here (SVG or PNG); set "logo" in the shop file
 qr.html                 printable A5 standee with the QR code
 config.js               default business for this deployment
 scripts/                local dev server, config checker, new-business generator
