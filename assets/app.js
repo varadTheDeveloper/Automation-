@@ -32,7 +32,9 @@
       empty: "The review is empty.",
       copyFail: "Couldn't copy. Select the text and copy it manually.",
       notFound: "This review page isn't set up yet.",
-      saveContact: "Save contact"
+      saveContact: "Save contact",
+      icWhatsapp: "WhatsApp", icCall: "Call us", icGoogle: "Google page", icInstagram: "Instagram",
+      icFacebook: "Facebook", icWebsite: "Website", icEmail: "Email", openMaps: "Open in Maps"
     },
     hinglish: {
       howWas: "Aapka visit kaisa raha?",
@@ -63,7 +65,9 @@
       empty: "Review khaali hai.",
       copyFail: "Copy nahi hua. Text select karke copy karein.",
       notFound: "Yeh review page abhi set nahi hua hai.",
-      saveContact: "Contact save karein"
+      saveContact: "Contact save karein",
+      icWhatsapp: "WhatsApp", icCall: "Call karein", icGoogle: "Google page", icInstagram: "Instagram",
+      icFacebook: "Facebook", icWebsite: "Website", icEmail: "Email", openMaps: "Maps mein kholein"
     }
   };
   UI.hi = UI.hinglish; // UI chrome stays in Hinglish when the review is in Devanagari.
@@ -76,6 +80,7 @@
     website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
     maps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
     email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
+    google: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>',
     contact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>'
   };
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z"/></svg>';
@@ -148,7 +153,6 @@
     $("starWord").textContent = t("stars")[S.rating] || "";
     $("goodLabel").firstElementChild.textContent = S.rating && S.rating <= 2 ? t("likedLow") : t("liked");
     document.documentElement.lang = S.lang === "en" ? "en" : "hi";
-    var sc = document.querySelector('[data-k="contact"]'); if (sc) sc.setAttribute("aria-label", t("saveContact"));
   }
 
   // ---------- stars ----------
@@ -254,21 +258,55 @@
   function buildFooter() {
     var c = biz.contact || {};
     var icons = $("icons");
-    function add(key, href, label) {
+    var digits = function (x) { return String(x || "").replace(/\D/g, ""); };
+    var googlePage = c.mapsUrl || (biz.googlePlaceId ? "https://www.google.com/maps/place/?q=place_id:" + encodeURIComponent(biz.googlePlaceId) : "");
+
+    // Round icon with its label underneath; labels follow the language toggle.
+    function add(key, href, labelKey) {
       var a = document.createElement(href ? "a" : "button");
-      a.className = "ib"; a.innerHTML = ICONS[key]; a.setAttribute("aria-label", label); a.title = label; a.dataset.k = key;
+      a.className = "ib"; a.dataset.k = key;
+      if (!href) a.type = "button";
+      a.innerHTML = "<i>" + ICONS[key] + "</i>";
+      var span = document.createElement("span"); span.setAttribute("data-t", labelKey); span.textContent = t(labelKey);
+      a.appendChild(span);
       if (href) { a.href = href; if (!/^tel:|^mailto:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } }
       icons.appendChild(a); return a;
     }
-    if (c.instagram) add("instagram", c.instagram, "Instagram");
-    if (c.facebook) add("facebook", c.facebook, "Facebook");
-    if (c.whatsapp) add("whatsapp", "https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""), "WhatsApp");
-    if (c.phone) add("phone", "tel:" + String(c.phone).replace(/[^\d+]/g, ""), "Call");
-    if (c.email) add("email", "mailto:" + c.email, "Email");
-    if (c.website) add("website", c.website, "Website");
-    if (c.mapsUrl) add("maps", c.mapsUrl, "Directions");
-    if (c.phone || c.whatsapp) add("contact", null, "Save contact").addEventListener("click", saveContact);
+    if (c.phone || c.whatsapp) add("contact", null, "saveContact").addEventListener("click", saveContact);
+    if (c.whatsapp) add("whatsapp", "https://wa.me/" + digits(c.whatsapp), "icWhatsapp");
+    if (c.phone) add("phone", "tel:+" + digits(c.phone), "icCall");
+    if (googlePage) add("google", googlePage, "icGoogle");
+    if (c.instagram) add("instagram", c.instagram, "icInstagram");
+    if (c.facebook) add("facebook", c.facebook, "icFacebook");
+    if (c.website) add("website", c.website, "icWebsite");
+    if (c.email) add("email", "mailto:" + c.email, "icEmail");
+    icons.style.setProperty("--n", Math.min(icons.children.length, 5)); // one row of up to 5
     $("addr").textContent = c.address || "";
+
+    // Embedded map (keyless Google Maps embed) with an "Open in Maps" link.
+    if (biz.map && biz.map.query) {
+      var m = $("map"); m.classList.remove("hidden");
+      var f = document.createElement("iframe");
+      f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade"; f.title = biz.name + " map";
+      f.src = "https://maps.google.com/maps?q=" + encodeURIComponent(biz.map.query) + "&z=" + (biz.map.zoom || 15) + "&output=embed";
+      m.appendChild(f);
+      if (googlePage) {
+        var o = document.createElement("a"); o.href = googlePage; o.target = "_blank"; o.rel = "noopener";
+        var ot = document.createElement("span"); ot.setAttribute("data-t", "openMaps"); ot.textContent = t("openMaps");
+        o.appendChild(ot); o.insertAdjacentHTML("beforeend", '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>');
+        m.appendChild(o);
+      }
+    }
+
+    // Story sections from the config: [{ eyebrow, title, paragraphs: [] }]
+    (biz.sections || []).forEach(function (sec) {
+      var el = document.createElement("section"); el.className = "panel story";
+      if (sec.eyebrow) { var e = document.createElement("div"); e.className = "eyebrow"; e.textContent = sec.eyebrow; el.appendChild(e); }
+      if (sec.title) { var h = document.createElement("h3"); h.textContent = sec.title; el.appendChild(h); }
+      (sec.paragraphs || []).forEach(function (txt) { var pp = document.createElement("p"); pp.textContent = txt; el.appendChild(pp); });
+      $("stories").appendChild(el);
+    });
+
     if (biz.poweredBy && biz.poweredBy.label) {
       var p = $("powered"); p.classList.remove("hidden"); p.textContent = "Powered by ";
       var l = document.createElement(biz.poweredBy.url ? "a" : "span"); l.textContent = biz.poweredBy.label;

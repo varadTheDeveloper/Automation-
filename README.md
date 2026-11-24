@@ -86,6 +86,15 @@ It finds the shop's listing id hidden in the link (e.g. `0x3bda596666aaebc5:0x85
 
 **Chips** are short phrases the customer can tap, under 40 characters and without commas. Write them so customers can say both good and bad things (`good` and `bad` lists). Category chips appear when that category is selected. `general` chips always appear.
 
+**Map and story sections (optional):**
+```json
+"map": { "query": "Shop Name, Area, City", "zoom": 15 },
+"sections": [
+  { "eyebrow": "About us", "title": "Short headline", "paragraphs": ["First paragraph.", "Second paragraph."] }
+]
+```
+The map is a keyless Google Maps embed with an "Open in Maps" button. Sections appear as cards under it. Only write things the shop has confirmed.
+
 Optional colour overrides: `"colors": { "accent": "#...", "accent2": "#...", "bg": "#...", "bg2": "#...", "ink": "#..." }`.
 
 ## Deploy on Vercel

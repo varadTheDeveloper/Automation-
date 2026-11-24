@@ -12,11 +12,11 @@
     "url": ""
   },
   "contact": {
-    "phone": "",
-    "whatsapp": "",
+    "phone": "+918208796613",
+    "whatsapp": "918208796613",
     "email": "",
     "website": "",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/kisnadiamondjewellery/",
     "facebook": "",
     "mapsUrl": "https://maps.google.com/?cid=9625857865393332792",
     "address": "Jalna, Maharashtra"
@@ -76,5 +76,26 @@
       "Staff seemed busy",
       "Pricing wasn't clear"
     ]
-  }
+  },
+  "map": {
+    "query": "KISNA Diamond & Gold Jewellery, Jalna, Maharashtra",
+    "zoom": 15
+  },
+  "sections": [
+    {
+      "eyebrow": "About us",
+      "title": "Diamond & gold jewellery in Jalna",
+      "paragraphs": [
+        "KISNA Diamond & Gold Jewellery in Jalna has diamond and gold jewellery for everyday wear, weddings and gifting.",
+        "Visit the showroom to see the collection, or message us on WhatsApp to ask about a design before you come."
+      ]
+    },
+    {
+      "eyebrow": "Your review",
+      "title": "Help the next customer decide",
+      "paragraphs": [
+        "If you've visited us recently, a short honest review on Google helps other customers in Jalna know what to expect. Thank you!"
+      ]
+    }
+  ]
 }
