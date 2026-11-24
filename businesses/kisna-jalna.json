@@ -4,10 +4,13 @@
   "tagline": "Jalna · Diamond · Gold",
   "logo": "",
   "theme": "ivory",
-  "_reviewLinkNote": "Built from the Google listing id (0x3bda596666aaebc5:0x8595eaba852b6238, CID 9625857865393332792). Replace with the owner's 'Ask for reviews' link (g.page/r/.../review) or set googlePlaceId when you have it.",
-  "reviewUrl": "https://www.google.com/search?q=KISNA+Diamond+%26+Gold+Jewellery+Jalna#lrd=0x3bda596666aaebc5:0x8595eaba852b6238,3,,,",
-  "googlePlaceId": "",
-  "poweredBy": { "label": "", "url": "" },
+  "_reviewLinkNote": "Place ID converted from the Google listing id 0x3bda596666aaebc5:0x8595eaba852b6238 (npm run placeid). Review link: https://search.google.com/local/writereview?placeid=ChIJxeuqZmZZ2jsROGIrhbrqlYU",
+  "reviewUrl": "",
+  "googlePlaceId": "ChIJxeuqZmZZ2jsROGIrhbrqlYU",
+  "poweredBy": {
+    "label": "",
+    "url": ""
+  },
   "contact": {
     "phone": "",
     "whatsapp": "",
@@ -22,24 +25,56 @@
     {
       "id": "diamond",
       "label": "Diamond jewellery",
-      "good": ["Certified diamonds", "Beautiful designs", "Good sparkle and finish", "Explained the certificate"],
-      "bad": ["Small range in my budget", "Certificate wasn't explained"]
+      "good": [
+        "Certified diamonds",
+        "Beautiful designs",
+        "Good sparkle and finish",
+        "Explained the certificate"
+      ],
+      "bad": [
+        "Small range in my budget",
+        "Certificate wasn't explained"
+      ]
     },
     {
       "id": "gold",
       "label": "Gold jewellery",
-      "good": ["Hallmarked gold", "Light daily-wear designs", "Fair making charges", "Clear bill with weight"],
-      "bad": ["Making charges felt high", "Limited designs"]
+      "good": [
+        "Hallmarked gold",
+        "Light daily-wear designs",
+        "Fair making charges",
+        "Clear bill with weight"
+      ],
+      "bad": [
+        "Making charges felt high",
+        "Limited designs"
+      ]
     },
     {
       "id": "bridal",
       "label": "Bridal & gifts",
-      "good": ["Lovely bridal collection", "Good gifting options", "Helped us choose"],
-      "bad": ["Few bridal options"]
+      "good": [
+        "Lovely bridal collection",
+        "Good gifting options",
+        "Helped us choose"
+      ],
+      "bad": [
+        "Few bridal options"
+      ]
     }
   ],
   "general": {
-    "good": ["Patient staff", "No pressure to buy", "Transparent pricing", "Clean and comfortable showroom", "Quick billing"],
-    "bad": ["Long wait", "Staff seemed busy", "Pricing wasn't clear"]
+    "good": [
+      "Patient staff",
+      "No pressure to buy",
+      "Transparent pricing",
+      "Clean and comfortable showroom",
+      "Quick billing"
+    ],
+    "bad": [
+      "Long wait",
+      "Staff seemed busy",
+      "Pricing wasn't clear"
+    ]
   }
 }
